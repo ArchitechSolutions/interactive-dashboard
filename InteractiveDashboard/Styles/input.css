@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+    --font-display: "Satoshi", "sans-serif";
+    --breakpoint-3xl: 120rem;
+    --color-primary-100: oklch(90% 0.28 106.52);
+    --color-primary-200: oklch(90% 0.28 106.52);
+    --color-primary-300: oklch(90% 0.28 106.52);
+    --color-primary-400: oklch(90% 0.28 106.52);
+    --color-primary-500: oklch(90% 0.28 106.52);
+    --color-primary-600: oklch(90% 0.28 106.52);
+    --ease-fluid: cubic-bezier(0.3, 0, 0, 1);
+    --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+    /* ... */
+}
+
+#nodwise-logo-texts path,
+#nodwise-logo-nodes path {
+    stroke-width: 0px;
+    stroke: rgb(95, 186, 248);
+    filter: drop-shadow(0px 0px 1px rgba(95, 186, 248, 0.8));
+
+    animation: text-animation 2s ease-in-out 1 forwards;
+    transition: fill 0.3s var(--ease-snappy), stroke 0.3s var(--ease-snappy);
+}
+
+@keyframes text-animation {
+    0% {
+        filter: drop-shadow(0px 0px 0px rgba(95, 186, 248, 0)) blur(0.1px);
+        fill-opacity: 0.4;
+    }
+
+    50% {
+        filter: drop-shadow(0px 0px 3px rgba(95, 186, 248, 0.8));
+        fill-opacity: 1;
+    }
+
+    100% {
+        filter: drop-shadow(0px 0px 1px rgba(95, 186, 248, 0.8));
+        fill-opacity: 1;
+    }
+}
+
+body {
+    @apply bg-slate-800;
+    @apply flex;
+    @apply justify-center;
+    @apply items-center;
+    @apply p-1.5;
+}
+
+.nodwise-node {
+    fill: #d4ff00;
+    fill-opacity: 1;
+    stroke: #003039;
+    stroke-width: 0.264583;
+    stroke-dasharray: none;
+    stroke-opacity: 1;
+}
+
+.nodwise-logo-text {
+    fill: #ffffff;
+
+    stroke-width: 0.153314;
+    position: relative
+}
+
+.nodwise-logo-text::after {
+    background: #ff00ff;
+    stroke-width: 0.153314;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+
+.esphere-1 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at 30% 30%, #00f0ff, #0040ff, #000080);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 64, 255, 0.7), inset 0 0 10px rgba(0, 255, 255, 0.5);
+    animation: pulse 3s infinite;
+    margin-bottom: 20px;
+}
+
+/* Shiny sphere — drop this in your stylesheet */
+.esphere {
+    /* Customize per element */
+    --size: 160px;
+    /* diameter */
+    --color: #2ea1ff;
+    /* base color */
+
+    width: var(--size);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+
+    /* 3D body + soft highlight + rim-shadow */
+    background:
+        radial-gradient(circle at 30% 28%, #ffffffcc 0 12%, #ffffff40 22%, #0000 38%),
+        radial-gradient(circle at 52% 68%, #00000066 0 42%, #0000 66%),
+        radial-gradient(circle at 50% 42%,
+            color-mix(in oklab, var(--color), white 6%) 0 70%,
+            color-mix(in oklab, var(--color), black 35%) 100%);
+
+    /* Inner sheen + outer glow */
+    box-shadow:
+        inset 0 10px 12px rgba(255, 255, 255, .35),
+        inset 0 -18px 30px rgba(0, 0, 0, .35),
+        0 16px 30px -10px color-mix(in oklab, var(--color), black 30%),
+        0 0 26px color-mix(in oklab, var(--color), white 40%);
+}
+
+/* Specular highlight */
+.esphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(40% 24% at 28% 24%, #fff 0, #fff0 75%);
+    opacity: .85;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Subtle bottom shadow to enhance depth */
+.esphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(60% 35% at 62% 72%, #0008 0, #0000 70%);
+    pointer-events: none;
+}
+
+/* Optional: gentle animated glint — add class "is-animated" */
+.esphere.is-animated::before {
+    transform-origin: 30% 25%;
+    animation: esphere-glint 2.4s ease-in-out infinite;
+}
+
+@keyframes esphere-glint {
+
+    0%,
+    100% {
+        transform: translateX(-14%) rotate(-12deg)
+    }
+
+    50% {
+        transform: translateX(14%) rotate(12deg)
+    }
+}
+
+#glass1 {
+    width: 200px;
+    height: 32px;
+    border-radius: 16px;
+}
+
+#glass2 {
+    position: absolute;
+    top: 70px;
+    left: 150px;
+    width: 200px;
+    height: 24px;
+    border-radius: 12px;
+    z-index: 10;
+}
+
+.glass {
+    padding: 1em 2em;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: visible;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin:0.5em;
+    box-shadow: 
+        10px 10px 20px rgba(255, 255, 255, 0.2) inset,
+        -1px -1px 0px 1px rgba(255, 255, 255, 0.2) inset,
+        0 4px 30px rgba(0, 0, 0, 0.1);
+    /*
+   border-bottom: 2px solid rgba(0, 255, 0, 0.2);
+    border-right: 2px solid rgba(0, 255, 0, 0.2);*/
+}
+.glass::after {
+    content: "";
+    position: absolute;
+    inset:0;
+  /*  backdrop-filter: blur(10px);*/
+  margin: -2px 0 0 0px;
+    width: calc(100% + 0px);
+    height: calc(100% + 2px);
+    border-radius: 19px 19px 19px 19px;
+    box-shadow: 0px 1px 1px 2px rgba(255, 255, 255, 0.5) inset,
+    0px 1px 4px 2px rgba(255, 255, 255, 0.2) inset;
+    z-index: -1;
+}
+
+.card {
+    width: 100%;
+    flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+    border-radius: inherit;
+    transition: opacity 0.26s ease-out;
+    filter: drop-shadow(-8px -10px 46px #0000005f);
+    backdrop-filter: brightness(1.1) blur(1px) url(#displacementFilter);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 10px 12px 12px 12px;
+    -webkit-box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.7),
+        inset 0 0 3px 1px rgba(255, 255, 255, 0.7);
+    box-shadow: inset 6px 6px 0px -6px rgba(255, 255, 255, 0.7),
+        inset 0 0 8px 1px rgba(255, 255, 255, 0.7);
+}
